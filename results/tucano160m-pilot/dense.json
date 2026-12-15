@@ -1,0 +1,70 @@
+{
+  "duration_s": 21.207,
+  "environment": {
+    "bitsandbytes": "0.49.2",
+    "cuda": "12.8",
+    "driver": "591.86",
+    "git_commit": "aef657fb92e3cb8c728efd114adadd3183a4b70a",
+    "git_dirty": false,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "os": "Windows-11",
+    "python": "3.12.13",
+    "tnllm": "0.1.0",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.6"
+  },
+  "experiment": "tucano160m-pilot",
+  "heal": null,
+  "memory": {
+    "compress_peak_vram_mb": 319.41,
+    "peak_ram_mb": 1699.64,
+    "peak_vram_mb": 640.82
+  },
+  "missing": {
+    "quality.harness": "harness unavailable: 429, message='Too Many Requests', url='https://huggingface.co/datasets/ruanchaves/faquad-nli/raw/main/spans.csv'"
+  },
+  "model": {
+    "dtype": "bfloat16",
+    "id": "TucanoBR/Tucano-160m",
+    "license": "apache-2.0",
+    "revision": "6331cbef9933c05d8d0c8ae5ee23ed2570f06571"
+  },
+  "quality": {
+    "harness": null,
+    "perplexity": {
+      "nll_per_byte": 0.6461843104881845,
+      "tokens": 9999,
+      "value": 23.75629757412964
+    }
+  },
+  "schema_version": 1,
+  "seed": 1234,
+  "size": {
+    "compression_ratio_vs_dense": 1.0,
+    "params_compressed_layers_after": 0,
+    "params_compressed_layers_before": 0,
+    "params_total": 162417408,
+    "per_layer": [],
+    "weight_bytes": 324834816
+  },
+  "speed": {
+    "decode_tok_s": {
+      "median": 123.83766983162988,
+      "std": 3.0249490587468646
+    },
+    "prefill_tok_s": {
+      "median": 54060.81697946055,
+      "std": 2232.7603048155847
+    },
+    "ttft_ms": {
+      "median": 9.470863819122314,
+      "std": 0.41073039572140646
+    }
+  },
+  "started_at": "2026-12-15T08:47:36Z",
+  "variant": {
+    "kind": "dense",
+    "label": "dense",
+    "params": {}
+  }
+}
