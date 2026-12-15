@@ -1,0 +1,75 @@
+{
+  "duration_s": 35.2,
+  "environment": {
+    "bitsandbytes": "0.49.2",
+    "cuda": "12.8",
+    "driver": "591.86",
+    "git_commit": "0123456789abcdef0123456789abcdef01234567",
+    "git_dirty": false,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "os": "Windows-11",
+    "python": "3.12.13",
+    "tnllm": "0.1.0",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.6"
+  },
+  "experiment": "tucano160m-fixture",
+  "heal": null,
+  "memory": {
+    "compress_peak_vram_mb": 920,
+    "peak_ram_mb": 1910,
+    "peak_vram_mb": 860
+  },
+  "missing": {},
+  "model": {
+    "dtype": "bfloat16",
+    "id": "TucanoBR/Tucano-160m",
+    "license": "apache-2.0",
+    "revision": "abcdef1234567890abcdef1234567890abcdef12"
+  },
+  "quality": {
+    "harness": {
+      "faquad_nli": {
+        "accuracy": 0.69,
+        "f1_macro": 0.67,
+        "invalid": 0,
+        "n": 100
+      }
+    },
+    "perplexity": {
+      "nll_per_byte": 0.69,
+      "tokens": 50000,
+      "value": 16.5
+    }
+  },
+  "schema_version": 1,
+  "seed": 1234,
+  "size": {
+    "compression_ratio_vs_dense": 1.94,
+    "params_compressed_layers_after": 160000000,
+    "params_compressed_layers_before": 160000000,
+    "params_total": 160000000,
+    "per_layer": [],
+    "weight_bytes": 165000000
+  },
+  "speed": {
+    "decode_tok_s": {
+      "median": 74.2,
+      "std": 1.7
+    },
+    "prefill_tok_s": {
+      "median": 33400.0,
+      "std": 290.0
+    },
+    "ttft_ms": {
+      "median": 15.8,
+      "std": 0.6
+    }
+  },
+  "started_at": "2026-12-15T00:25:00Z",
+  "variant": {
+    "kind": "bnb_int8",
+    "label": "bnb-int8",
+    "params": {}
+  }
+}
