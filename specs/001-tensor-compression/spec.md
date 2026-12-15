@@ -108,6 +108,34 @@ modelo publicado tem cartão com origem, licença, método e perda medida.
 2. **Given** um modelo cuja licença não permite derivados, **When** a publicação é tentada, **Then** ela é
    bloqueada com o motivo.
 
+---
+
+### User Story 5 - Página principal que explica e ilustra o projeto (Priority: P1)
+
+Um visitante que não conhece redes tensoriais nem compressão de modelos abre o repositório e, só pela
+página principal, entende o problema, a ideia de inspiração quântica, como o método funciona, os
+resultados, como reproduzir e os limites, com figuras.
+
+**Why this priority**: é um projeto de portfólio; o README é o que recrutadores e pesquisadores leem
+primeiro. Evolui junto com cada história (começa na US1 com o conceito e ganha resultados na US2).
+
+**Independent Test**: uma pessoa sem a formação da área lê o README e responde corretamente a 3 perguntas
+(o que o projeto faz, por que é "inspirado em física quântica", qual o principal resultado); conferir que
+todas as figuras renderizam no GitHub e que os gráficos de resultado são regenerados por script.
+
+**Acceptance Scenarios**:
+
+1. **Given** o repositório público, **When** o visitante abre a página principal, **Then** encontra, nesta
+   ordem: frase-resumo com o resultado principal, o problema, a ideia em linguagem simples, como funciona,
+   resultados, como usar e reproduzir, limites, como citar, licença.
+2. **Given** a seção "como funciona", **When** é exibida, **Then** traz um diagrama de conceito (matriz de
+   pesos → cadeia de tensores pequenos, com a dimensão de ligação indicada) e um diagrama do fluxo
+   (modelo → compressão → re-treino → avaliação → publicação).
+3. **Given** novos resultados versionados, **When** o script de figuras roda, **Then** o gráfico tamanho ×
+   qualidade e a tabela do README são atualizados sem edição manual.
+4. **Given** qualquer figura, **When** é exibida, **Then** tem texto alternativo e legenda dizendo o que
+   observar.
+
 ### Edge Cases
 
 - Camadas que não são lineares densas (embeddings, normalização, cabeça de saída): ficam fora da
@@ -140,6 +168,13 @@ modelo publicado tem cartão com origem, licença, método e perda medida.
   comando documentado.
 - **FR-010**: O sistema MUST falhar cedo e de forma clara quando a memória disponível não basta.
 - **FR-011**: Dados de avaliação MUST NOT ser usados no re-treino.
+- **FR-012**: A página principal MUST conter as seções da US5, na ordem definida, em português com
+  resumo em inglês.
+- **FR-013**: Diagramas MUST ser fontes versionadas (Mermaid ou SVG) que renderizam no GitHub; gráficos de
+  resultado MUST ser gerados por script a partir dos resultados versionados.
+- **FR-014**: Documentação MUST estar em `docs/` com: guia de conceitos (redes tensoriais e MPO para
+  leigos), guia de uso, metodologia de avaliação e registro de resultados.
+- **FR-015**: Toda mudança visível ao usuário MUST atualizar README e `docs/` na mesma entrega.
 
 ### Key Entities
 
@@ -163,6 +198,10 @@ modelo publicado tem cartão com origem, licença, método e perda medida.
 - **SC-005**: O exemplo do README roda do zero, num ambiente limpo, na máquina-alvo (GPU de 8 GB) em menos
   de 30 minutos.
 - **SC-006**: 100% dos modelos publicados têm cartão com origem, licença, método e perda medida.
+- **SC-007**: Ao menos 2 pessoas fora da área, lendo só o README, acertam as 3 perguntas da US5.
+- **SC-008**: O README tem ao menos 3 figuras (conceito, fluxo, tamanho × qualidade), todas renderizando no
+  GitHub, com legenda e texto alternativo; o gráfico de resultados muda quando os resultados mudam
+  (verificado alterando um resultado de teste).
 
 ## Assumptions
 

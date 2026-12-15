@@ -27,6 +27,10 @@ vantagem quântica; máquina com RTX 4060 8 GB e pouca RAM livre.
 
 Pode acrescentar até 2 candidatos seus se forem mais inéditos que estes.
 
+Requisito do mantenedor: o projeto escolhido terá página principal que introduz e explica o tema para
+leigos, com figuras (diagramas de circuito, conceito e gráficos de resultado). Para cada candidato, diga
+quais 3 figuras melhor explicariam o projeto e se é possível gerá-las por script.
+
 ## Para cada candidato
 
 Descrição em 3 linhas; os 3 trabalhos públicos mais próximos (com link); o que seria novo; MVP de ~4 semanas;
