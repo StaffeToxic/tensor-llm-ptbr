@@ -1,0 +1,11 @@
+.scratch/
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+.claude/settings.local.json
+*.safetensors
+*.bin
+models/
+results/raw/
