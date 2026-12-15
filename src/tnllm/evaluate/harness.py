@@ -288,10 +288,13 @@ def run_harness(
             raise ValueError(
                 "tokenizer must be provided when passing a pre-loaded model to run_harness"
             )
+        model_max_len = getattr(getattr(model, "config", None), "max_position_embeddings", None)
         lm_obj = HFLM(
             pretrained=model,
             tokenizer=tokenizer,
             batch_size=batch_size,
+            max_batch_size=int(batch_size) if isinstance(batch_size, int) else 4,
+            max_length=int(model_max_len) if isinstance(model_max_len, int) else None,
             device=device or str(getattr(model, "device", "cpu")),
             apply_chat_template=apply_chat_template,
         )
