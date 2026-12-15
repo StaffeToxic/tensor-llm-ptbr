@@ -295,6 +295,9 @@ def run_harness(
             device=device or str(getattr(model, "device", "cpu")),
             apply_chat_template=apply_chat_template,
         )
+        # lm-eval 0.4.1 omits self.gpus when pretrained is an in-memory PreTrainedModel.
+        if not hasattr(lm_obj, "gpus"):
+            lm_obj.gpus = 1 if str(getattr(lm_obj, "_device", "cpu")).startswith("cuda") else 0
 
     raw_output = lm_eval.simple_evaluate(
         model=lm_obj,
