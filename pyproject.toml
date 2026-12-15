@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling==1.28.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tnllm"
+version = "0.1.0"
+description = "Tensor-network compression for Portuguese language models"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "bitsandbytes==0.49.2",
+    "datasets==3.6.0",
+    "matplotlib==3.10.8",
+    "psutil==7.2.2",
+    "PyYAML==6.0.3",
+    "safetensors==0.7.0",
+    "torch==2.9.1",
+    "transformers==4.57.6",
+]
+
+[project.scripts]
+tnllm = "tnllm.cli:main"
+
+[dependency-groups]
+dev = ["pytest==9.0.2", "tensorly==0.9.0"]
+harness = ["lm-eval==0.4.1"]
+
+[tool.uv]
+environments = ["platform_machine == 'AMD64' and sys_platform == 'win32'", "platform_machine == 'x86_64' and sys_platform == 'linux'"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+lm-eval = { git = "https://github.com/eduagarcia/lm-evaluation-harness-pt.git", rev = "ab24923bb1fd9d840c59ce482c144f176f078a7a" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not slow'"
