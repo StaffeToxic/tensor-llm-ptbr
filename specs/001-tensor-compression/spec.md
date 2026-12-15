@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-15
 
-**Status**: Draft — aguarda pesquisa da Fase 0 (`research/R3*`)
+**Status**: Clarified — decisões em `research.md` (D1–D10)
 
 **Input**: User description: "Biblioteca open source que comprime modelos de linguagem abertos em
 português usando redes tensoriais de inspiração quântica (MPO / tensor train, na linha do CompactifAI),
@@ -19,6 +19,16 @@ linguagem em cadeias de tensores pequenos (MPO), controlando a perda pela dimens
 Multiverse Computing mostrou o método (CompactifAI, arXiv 2401.14109), mas não abriu o código. Não há,
 até onde a pesquisa mostrou, uma implementação aberta, medida e comparada com os baselines, nem aplicação
 a modelos em português (a confirmar em `research/R3a`).
+
+## Clarifications
+
+### Session 2026-12-15
+
+- Q: Quais modelos? → A: Tucano-160m (validação), Tucano-630m (principal), Qwen3-0.6B-Base (controle opcional), todos Apache-2.0 (research D2).
+- Q: Qual avaliação mínima? → A: perplexidade em Wikipedia PT por janela deslizante, FaQuAD-NLI no harness PT fixado, velocidade e memória; ENEM/BLUEX-v2 opcionais após licença (D3).
+- Q: Quais baselines são obrigatórios? → A: denso 16 bits, bitsandbytes int8 e NF4, SVD plana com mesmo orçamento de bytes; os demais são desejáveis (D5).
+- Q: Tolerância de reconstrução (SC-001)? → A: erro relativo de Frobenius ≤ 1e-5 em float32 com χ máximo (plan.md).
+- Q: Como o projeto se posiciona? → A: contribuição empírica e de integração, sem alegar pioneirismo do método (D1).
 
 ## User Scenarios & Testing *(mandatory)*
 
