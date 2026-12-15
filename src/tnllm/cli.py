@@ -113,7 +113,11 @@ def _resolve_parquet_repo_files(dataset: str, config: str, revision: str) -> lis
         return None
 
 
-def _stream_perplexity_texts(ppl_cfg: Any) -> Iterable[str]:
+def _stream_perplexity_texts(ppl_cfg: Any, *, complement: bool = False) -> Iterable[str]:
+    def _accept(row: dict[str, Any]) -> bool:
+        matched = _matches_split_rule(row, ppl_cfg.split_rule)
+        return (not matched) if complement else matched
+
     if ppl_cfg.config:
         shard_paths = _resolve_parquet_repo_files(
             ppl_cfg.dataset, ppl_cfg.config, ppl_cfg.revision
@@ -133,7 +137,7 @@ def _stream_perplexity_texts(ppl_cfg: Any) -> Iterable[str]:
                 cols = [c for c in ("title", "text") if c in pf.schema_arrow.names]
                 for batch in pf.iter_batches(batch_size=64, columns=cols):
                     for row in batch.to_pylist():
-                        if _matches_split_rule(row, ppl_cfg.split_rule):
+                        if _accept(row):
                             text = row.get("text")
                             if isinstance(text, str) and text.strip():
                                 yield text
@@ -149,7 +153,7 @@ def _stream_perplexity_texts(ppl_cfg: Any) -> Iterable[str]:
         streaming=True,
     )
     for row in ds:
-        if _matches_split_rule(row, ppl_cfg.split_rule):
+        if _accept(row):
             text = row.get("text")
             if isinstance(text, str) and text.strip():
                 yield text
@@ -717,6 +721,213 @@ def _cmd_run(args: argparse.Namespace) -> int:
         return 1
 
 
+def _find_heal_config(cfg: Any, heal_id: str):
+    for h in cfg.heal:
+        if h.id == heal_id:
+            return h
+    available = ", ".join(h.id for h in cfg.heal) or "(nenhum)"
+    raise ValueError(f"bloco heal {heal_id!r} não encontrado; disponíveis: {available}")
+
+
+def _cmd_heal(
+    args: argparse.Namespace,
+    *,
+    train_text_provider: Any | None = None,
+    eval_text_provider: Any | None = None,
+) -> int:
+    import torch
+
+    from tnllm.checkpoint import load_compressed, save_compressed
+    from tnllm.compress import CompressionSpec, compress, weight_bytes
+    from tnllm.config import ConfigError, load_config
+    from tnllm.heal import DataLeakageError, HealBudget, heal_model
+    from tnllm.resources import MIB, InsufficientMemoryError, require_memory
+    from tnllm.results import collect_environment, read_result, write_result
+
+    try:
+        cfg = load_config(args.config)
+        variant = _find_variant(cfg, args.variant)
+        if variant.kind != "mpo":
+            raise ConfigError(
+                f"tnllm heal aceita apenas variantes 'mpo', mas '{variant.label}' é '{variant.kind}'."
+            )
+        heal_cfg = _find_heal_config(cfg, args.heal)
+    except (ConfigError, ValueError) as exc:
+        print(f"Erro de configuração: {exc}", file=sys.stderr)
+        return 2
+
+    dev = args.device or _default_device()
+    try:
+        require_memory(
+            ram_bytes=int(cfg.resources.min_free_ram_mb) * MIB,
+            vram_bytes=(int(cfg.resources.min_free_vram_mb) * MIB) if dev.startswith("cuda") else 0,
+            device=torch.device(dev) if dev.startswith("cuda") else None,
+        )
+
+        if args.checkpoint:
+            from transformers import AutoTokenizer
+
+            ckpt_path = Path(args.checkpoint)
+            model = load_compressed(ckpt_path, device=dev)
+            tokenizer = AutoTokenizer.from_pretrained(ckpt_path, local_files_only=True)
+            report_dict = None
+        else:
+            model, tokenizer = _load_source_model_and_tokenizer(cfg, dev)
+            spec = CompressionSpec(
+                targets=variant.targets,
+                bond_dim=variant.bond_dim,
+                factors=variant.factors,
+                min_free_ram_mb=int(cfg.resources.min_free_ram_mb),
+                min_free_vram_mb=int(cfg.resources.min_free_vram_mb),
+            )
+            model = compress(model, spec)
+            report_dict = dict(model.compression_report)
+
+        ppl_max_tokens = (
+            min(cfg.evaluation.perplexity.max_tokens, 10000)
+            if args.pilot
+            else cfg.evaluation.perplexity.max_tokens
+        )
+        eval_stream = (
+            eval_text_provider(cfg.evaluation.perplexity)
+            if eval_text_provider is not None
+            else _stream_perplexity_texts(cfg.evaluation.perplexity, complement=False)
+        )
+        eval_texts: list[str] = []
+        eval_tok_count = 0
+        for text in eval_stream:
+            eval_texts.append(text)
+            eval_tok_count += len(tokenizer.encode(text, add_special_tokens=False))
+            if eval_tok_count >= ppl_max_tokens:
+                break
+
+        train_stream = (
+            train_text_provider(cfg.evaluation.perplexity)
+            if train_text_provider is not None
+            else _stream_perplexity_texts(cfg.evaluation.perplexity, complement=True)
+        )
+
+        budget = HealBudget(
+            tokens=heal_cfg.tokens,
+            seq_len=heal_cfg.seq_len,
+            lr=heal_cfg.lr,
+            max_minutes=heal_cfg.max_minutes,
+            seed=cfg.seed,
+        )
+        heal_report = heal_model(
+            model,
+            tokenizer,
+            train_stream,
+            eval_texts,
+            budget=budget,
+            dataset_revision=cfg.evaluation.perplexity.revision,
+            eval_context=cfg.evaluation.perplexity.context,
+            eval_stride=cfg.evaluation.perplexity.stride,
+            eval_max_tokens=ppl_max_tokens,
+            device=dev,
+            min_free_ram_mb=int(cfg.resources.min_free_ram_mb),
+            min_free_vram_mb=int(cfg.resources.min_free_vram_mb),
+        )
+
+        if args.out:
+            save_compressed(
+                model,
+                Path(args.out),
+                tokenizer=tokenizer,
+                source={
+                    "id": cfg.model.id,
+                    "revision": cfg.model.revision,
+                    "license": cfg.model.license,
+                },
+                results_ref=f"results/{cfg.name}/{variant.label}.json",
+            )
+
+        res_path = Path(args.results_dir) / cfg.name / f"{variant.label}.json"
+        if res_path.is_file():
+            payload = read_result(res_path)
+            payload["heal"] = heal_report.to_dict()
+            if payload.get("quality") and payload["quality"].get("perplexity"):
+                payload["quality"]["perplexity"]["value"] = heal_report.perplexity_after
+            write_result(payload, res_path)
+        else:
+            env, env_missing = collect_environment()
+            missing = dict(env_missing)
+            missing["quality.harness"] = "not run during tnllm heal"
+            missing["speed"] = "not run during tnllm heal"
+            w_bytes = weight_bytes(model)
+            params_total = sum(p.numel() for p in model.parameters())
+            payload = {
+                "schema_version": 1,
+                "experiment": cfg.name,
+                "variant": {
+                    "kind": variant.kind,
+                    "label": variant.label,
+                    "params": _variant_params(variant),
+                },
+                "model": {
+                    "id": cfg.model.id,
+                    "revision": cfg.model.revision,
+                    "license": cfg.model.license,
+                    "dtype": cfg.model.dtype,
+                },
+                "size": {
+                    "params_total": int(params_total),
+                    "params_compressed_layers_before": int(
+                        (report_dict or {}).get("params_compressed_layers_before", 0)
+                    ),
+                    "params_compressed_layers_after": int(
+                        (report_dict or {}).get("params_compressed_layers_after", 0)
+                    ),
+                    "weight_bytes": int(w_bytes),
+                    "compression_ratio_vs_dense": float(
+                        (report_dict or {}).get("compression_ratio_vs_dense", 1.0)
+                    ),
+                    "per_layer": _sanitize_per_layer((report_dict or {}).get("per_layer", [])),
+                },
+                "quality": {
+                    "perplexity": {
+                        "value": heal_report.perplexity_after,
+                        "tokens": eval_tok_count,
+                        "nll_per_byte": None,
+                    },
+                    "harness": None,
+                },
+                "speed": None,
+                "memory": {
+                    "peak_vram_mb": heal_report.peak_vram_mb,
+                    "peak_ram_mb": round(_process_rss_mb(), 2),
+                    "compress_peak_vram_mb": 0.0,
+                },
+                "heal": heal_report.to_dict(),
+                "environment": env,
+                "seed": cfg.seed,
+                "started_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "duration_s": round(heal_report.minutes * 60.0, 3),
+                "missing": {
+                    **missing,
+                    "quality.perplexity.nll_per_byte": "not computed during tnllm heal",
+                },
+            }
+            write_result(payload, res_path)
+
+        print(
+            f"Healing '{heal_cfg.id}' concluído em '{variant.label}': "
+            f"PPL {heal_report.perplexity_before:.2f} -> {heal_report.perplexity_after:.2f} "
+            f"({heal_report.tokens} tokens, {heal_report.minutes:.2f} min, "
+            f"VRAM={heal_report.peak_vram_mb:.0f} MiB)."
+        )
+        return 0
+    except InsufficientMemoryError as exc:
+        print(f"Recursos insuficientes: {exc}", file=sys.stderr)
+        return 3
+    except DataLeakageError as exc:
+        print(f"Erro de vazamento de dados: {exc}", file=sys.stderr)
+        return 1
+    except Exception as exc:
+        print(f"Erro no healing: {exc}", file=sys.stderr)
+        return 1
+
+
 def _cmd_report(args: argparse.Namespace) -> int:
     from tnllm.report.figures import DirtyResultError, ReportError
     from tnllm.report.readme import generate_report
@@ -813,6 +1024,21 @@ def _build_parser() -> PortugueseParser:
     run_parser.add_argument("--save-checkpoints", action="store_true")
     run_parser.add_argument("--device", default=None)
 
+    heal_parser = subparsers.add_parser(
+        "heal",
+        help="Executa re-treino curto (healing) nos núcleos MPO e grava bloco heal no resultado.",
+        add_help=False,
+    )
+    heal_parser.add_argument("-h", "--help", action="store_true")
+    heal_parser.add_argument("config", nargs="?")
+    heal_parser.add_argument("--variant", required=False)
+    heal_parser.add_argument("--heal", required=False)
+    heal_parser.add_argument("--results-dir", default="results")
+    heal_parser.add_argument("--checkpoint", default=None)
+    heal_parser.add_argument("--out", default=None)
+    heal_parser.add_argument("--pilot", action="store_true")
+    heal_parser.add_argument("--device", default=None)
+
     report_parser = subparsers.add_parser(
         "report",
         help="Gera figuras SVG, docs/resultados.md e o bloco de resultados do README.",
@@ -862,6 +1088,7 @@ def main(argv: list[str] | None = None) -> int:
                 "  resources  Mostra a RAM e a VRAM disponíveis.\n"
                 "  compress   Comprime uma variante MPO e salva o checkpoint.\n"
                 "  evaluate   Avalia variantes e grava results/<nome>/<variante>.json.\n"
+                "  heal       Executa re-treino curto (healing) nos núcleos MPO.\n"
                 "  run        Executa compressão e avaliação para todas as variantes.\n"
                 "  report     Gera docs/figures/*.svg, docs/resultados.md e o bloco do README (--check valida)."
             )
@@ -908,6 +1135,18 @@ def main(argv: list[str] | None = None) -> int:
         if not args.config:
             parser.error("run requer <config.yaml>")
         return _cmd_run(args)
+
+    if args.command == "heal":
+        if args.help:
+            print(
+                "Uso: tnllm heal <config.yaml> --variant <label> --heal <id> "
+                "[--results-dir DIR] [--checkpoint DIR] [--out DIR] [--pilot] [--device DEV]\n"
+                "Executa re-treino curto nos núcleos MPO e grava o bloco heal no resultado."
+            )
+            return 0
+        if not args.config or not args.variant or not args.heal:
+            parser.error("heal requer <config.yaml>, --variant e --heal")
+        return _cmd_heal(args)
 
     if args.command == "report":
         if args.help:
