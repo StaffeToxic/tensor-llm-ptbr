@@ -107,5 +107,5 @@ heal:
     lr: 5.0e-4
     max_minutes: 10
 resources:
-  min_free_ram_mb: 800
+  min_free_ram_mb: 2000
   min_free_vram_mb: 2000
