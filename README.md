@@ -47,11 +47,12 @@ As medições de tamanho, qualidade e velocidade serão inseridas aqui após os 
 
 ## Como usar e reproduzir
 
-Em Windows x64 ou Linux x86-64, use o uv com Python 3.12 para instalar as dependências fixadas e consultar a memória disponível.
+Em Windows x64 ou Linux x86-64, use o uv com Python 3.12 para instalar as dependências fixadas, consultar a memória disponível e regenerar figuras e tabelas a partir dos resultados versionados em `results/`.
 
 ```sh
 uv sync --locked
 uv run tnllm resources
+uv run tnllm report --check
 uv run pytest
 ```
 
