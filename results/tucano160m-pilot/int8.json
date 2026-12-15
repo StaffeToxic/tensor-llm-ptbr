@@ -1,0 +1,911 @@
+{
+  "duration_s": 32.464,
+  "environment": {
+    "bitsandbytes": "0.49.2",
+    "cuda": "12.8",
+    "driver": "591.86",
+    "git_commit": "aef657fb92e3cb8c728efd114adadd3183a4b70a",
+    "git_dirty": false,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "os": "Windows-11",
+    "python": "3.12.13",
+    "tnllm": "0.1.0",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.6"
+  },
+  "experiment": "tucano160m-pilot",
+  "heal": null,
+  "memory": {
+    "compress_peak_vram_mb": 330.94,
+    "peak_ram_mb": 1985.59,
+    "peak_vram_mb": 523.65
+  },
+  "missing": {
+    "quality.harness": "harness unavailable: 429, message='Too Many Requests', url='https://huggingface.co/datasets/ruanchaves/faquad-nli/raw/main/spans.csv'"
+  },
+  "model": {
+    "dtype": "bfloat16",
+    "id": "TucanoBR/Tucano-160m",
+    "license": "apache-2.0",
+    "revision": "6331cbef9933c05d8d0c8ae5ee23ed2570f06571"
+  },
+  "quality": {
+    "harness": null,
+    "perplexity": {
+      "nll_per_byte": 0.6515718163313429,
+      "tokens": 9999,
+      "value": 24.392100073748995
+    }
+  },
+  "schema_version": 1,
+  "seed": 1234,
+  "size": {
+    "compression_ratio_vs_dense": 1.531749,
+    "params_compressed_layers_after": 113246208,
+    "params_compressed_layers_before": 113246208,
+    "params_total": 162417408,
+    "per_layer": [
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.0.self_attn.q_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.0.self_attn.k_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.0.self_attn.v_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.0.self_attn.o_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.0.mlp.gate_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.0.mlp.up_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.0.mlp.down_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.1.self_attn.q_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.1.self_attn.k_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.1.self_attn.v_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.1.self_attn.o_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.1.mlp.gate_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.1.mlp.up_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.1.mlp.down_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.2.self_attn.q_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.2.self_attn.k_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.2.self_attn.v_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.2.self_attn.o_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.2.mlp.gate_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.2.mlp.up_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.2.mlp.down_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.3.self_attn.q_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.3.self_attn.k_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.3.self_attn.v_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.3.self_attn.o_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.3.mlp.gate_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.3.mlp.up_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.3.mlp.down_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.4.self_attn.q_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.4.self_attn.k_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.4.self_attn.v_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.4.self_attn.o_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.4.mlp.gate_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.4.mlp.up_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.4.mlp.down_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.5.self_attn.q_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.5.self_attn.k_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.5.self_attn.v_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.5.self_attn.o_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.5.mlp.gate_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.5.mlp.up_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.5.mlp.down_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.6.self_attn.q_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.6.self_attn.k_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.6.self_attn.v_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.6.self_attn.o_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.6.mlp.gate_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.6.mlp.up_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.6.mlp.down_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.7.self_attn.q_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.7.self_attn.k_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.7.self_attn.v_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.7.self_attn.o_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.7.mlp.gate_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.7.mlp.up_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.7.mlp.down_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.8.self_attn.q_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.8.self_attn.k_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.8.self_attn.v_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.8.self_attn.o_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.8.mlp.gate_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.8.mlp.up_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.8.mlp.down_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.9.self_attn.q_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.9.self_attn.k_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.9.self_attn.v_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.9.self_attn.o_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.9.mlp.gate_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.9.mlp.up_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.9.mlp.down_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.10.self_attn.q_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.10.self_attn.k_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.10.self_attn.v_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.10.self_attn.o_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.10.mlp.gate_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.10.mlp.up_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.10.mlp.down_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.11.self_attn.q_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.11.self_attn.k_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.11.self_attn.v_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 589824,
+        "before": 589824,
+        "bond_dim": 0,
+        "name": "model.layers.11.self_attn.o_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.11.mlp.gate_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.11.mlp.up_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 2359296,
+        "before": 2359296,
+        "bond_dim": 0,
+        "name": "model.layers.11.mlp.down_proj",
+        "padding": [
+          0,
+          0
+        ]
+      }
+    ],
+    "weight_bytes": 212067924
+  },
+  "speed": {
+    "decode_tok_s": {
+      "median": 56.42058728701141,
+      "std": 0.509640701736845
+    },
+    "prefill_tok_s": {
+      "median": 23975.065873148356,
+      "std": 204.89360225199462
+    },
+    "ttft_ms": {
+      "median": 21.355520248413086,
+      "std": 0.18506686601890454
+    }
+  },
+  "started_at": "2026-12-15T08:49:04Z",
+  "variant": {
+    "kind": "int8",
+    "label": "int8",
+    "params": {}
+  }
+}

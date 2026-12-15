@@ -1,0 +1,72 @@
+schema_version: 1
+name: tucano160m-pilot
+seed: 1234
+model:
+  id: TucanoBR/Tucano-160m
+  revision: 6331cbef9933c05d8d0c8ae5ee23ed2570f06571
+  license: apache-2.0
+  dtype: bfloat16
+variants:
+  - kind: dense
+    label: dense
+  - kind: mpo
+    label: mpo-chi16
+    targets:
+      - "model.layers.8.mlp.*_proj"
+      - "model.layers.9.mlp.*_proj"
+      - "model.layers.10.mlp.*_proj"
+      - "model.layers.11.mlp.*_proj"
+    bond_dim: 16
+    factors: 3
+    heal: null
+    quantize_remaining: none
+  - kind: mpo
+    label: mpo-chi32
+    targets:
+      - "model.layers.8.mlp.*_proj"
+      - "model.layers.9.mlp.*_proj"
+      - "model.layers.10.mlp.*_proj"
+      - "model.layers.11.mlp.*_proj"
+    bond_dim: 32
+    factors: 3
+    heal: null
+    quantize_remaining: none
+  - kind: mpo
+    label: mpo-chi64
+    targets:
+      - "model.layers.8.mlp.*_proj"
+      - "model.layers.9.mlp.*_proj"
+      - "model.layers.10.mlp.*_proj"
+      - "model.layers.11.mlp.*_proj"
+    bond_dim: 64
+    factors: 3
+    heal: null
+    quantize_remaining: none
+  - kind: int8
+    label: int8
+  - kind: nf4
+    label: nf4
+  - kind: svd_flat
+    label: svd-flat-chi32
+    match_bytes_of: mpo-chi32
+evaluation:
+  perplexity:
+    dataset: wikimedia/wikipedia
+    config: 20231101.pt
+    revision: b04c8d1ceb2f5cd4588862100d08de323dccfbaa
+    split_rule: "hash(title) % 10 == 0"
+    max_tokens: 10000
+    context: 1024
+    stride: 512
+  harness:
+    repo_commit: ab24923bb1fd9d840c59ce482c144f176f078a7a
+    tasks: [faquad_nli]
+    limit: 20
+  speed:
+    context: 512
+    new_tokens: 128
+    warmup: 3
+    repeats: 10
+resources:
+  min_free_ram_mb: 1500
+  min_free_vram_mb: 2000

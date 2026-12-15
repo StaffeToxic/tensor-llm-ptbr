@@ -1,0 +1,193 @@
+{
+  "duration_s": 16.411,
+  "environment": {
+    "bitsandbytes": "0.49.2",
+    "cuda": "12.8",
+    "driver": "591.86",
+    "git_commit": "aef657fb92e3cb8c728efd114adadd3183a4b70a",
+    "git_dirty": false,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "os": "Windows-11",
+    "python": "3.12.13",
+    "tnllm": "0.1.0",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.6"
+  },
+  "experiment": "tucano160m-pilot",
+  "heal": null,
+  "memory": {
+    "compress_peak_vram_mb": 384.6,
+    "peak_ram_mb": 2025.95,
+    "peak_vram_mb": 588.9
+  },
+  "missing": {
+    "quality.harness": "harness unavailable: 429, message='Too Many Requests', url='https://huggingface.co/datasets/ruanchaves/faquad-nli/raw/main/spans.csv'"
+  },
+  "model": {
+    "dtype": "bfloat16",
+    "id": "TucanoBR/Tucano-160m",
+    "license": "apache-2.0",
+    "revision": "6331cbef9933c05d8d0c8ae5ee23ed2570f06571"
+  },
+  "quality": {
+    "harness": null,
+    "perplexity": {
+      "nll_per_byte": 1.146094406931974,
+      "tokens": 9999,
+      "value": 275.50396859237156
+    }
+  },
+  "schema_version": 1,
+  "seed": 1234,
+  "size": {
+    "compression_ratio_vs_dense": 1.196112,
+    "params_compressed_layers_after": 1681920,
+    "params_compressed_layers_before": 28311552,
+    "params_total": 135787776,
+    "per_layer": [
+      {
+        "after": 119040,
+        "before": 2359296,
+        "bond_dim": 31,
+        "name": "model.layers.8.mlp.gate_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 142080,
+        "before": 2359296,
+        "bond_dim": 37,
+        "name": "model.layers.8.mlp.up_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 142080,
+        "before": 2359296,
+        "bond_dim": 37,
+        "name": "model.layers.8.mlp.down_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 142080,
+        "before": 2359296,
+        "bond_dim": 37,
+        "name": "model.layers.9.mlp.gate_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 142080,
+        "before": 2359296,
+        "bond_dim": 37,
+        "name": "model.layers.9.mlp.up_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 142080,
+        "before": 2359296,
+        "bond_dim": 37,
+        "name": "model.layers.9.mlp.down_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 142080,
+        "before": 2359296,
+        "bond_dim": 37,
+        "name": "model.layers.10.mlp.gate_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 142080,
+        "before": 2359296,
+        "bond_dim": 37,
+        "name": "model.layers.10.mlp.up_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 142080,
+        "before": 2359296,
+        "bond_dim": 37,
+        "name": "model.layers.10.mlp.down_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 142080,
+        "before": 2359296,
+        "bond_dim": 37,
+        "name": "model.layers.11.mlp.gate_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 142080,
+        "before": 2359296,
+        "bond_dim": 37,
+        "name": "model.layers.11.mlp.up_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 142080,
+        "before": 2359296,
+        "bond_dim": 37,
+        "name": "model.layers.11.mlp.down_proj",
+        "padding": [
+          0,
+          0
+        ]
+      }
+    ],
+    "weight_bytes": 271575552
+  },
+  "speed": {
+    "decode_tok_s": {
+      "median": 123.22035550456104,
+      "std": 0.3194698012829091
+    },
+    "prefill_tok_s": {
+      "median": 55105.54699229233,
+      "std": 964.7227209401256
+    },
+    "ttft_ms": {
+      "median": 9.291264057159424,
+      "std": 0.1699710746218056
+    }
+  },
+  "started_at": "2026-12-15T08:50:03Z",
+  "variant": {
+    "kind": "svd_flat",
+    "label": "svd-flat-chi32",
+    "params": {
+      "match_bytes_of": "mpo-chi32"
+    }
+  }
+}
