@@ -12,7 +12,32 @@ Uma técnica usada para descrever sistemas quânticos permite representar uma ma
 
 ## Como funciona
 
-O método planejado divide matrizes de pesos em núcleos conectados. O parâmetro χ limita a dimensão das ligações entre os núcleos e controla quanta informação eles podem compartilhar. Os [dois diagramas do guia de conceitos](docs/conceitos.md) mostram a decomposição e o fluxo experimental.
+O método planejado divide matrizes de pesos em núcleos conectados. O parâmetro χ limita a dimensão das ligações entre os núcleos e controla quanta informação eles podem compartilhar.
+
+```mermaid
+flowchart LR
+    accTitle: Representação de uma matriz por uma cadeia de núcleos
+    accDescr: Uma matriz de pesos é decomposta em três núcleos ligados por índices de dimensão limitada por qui.
+    W["Matriz de pesos"] --> A["Núcleo 1"]
+    A ---|"χ"| B["Núcleo 2"]
+    B ---|"χ"| C["Núcleo 3"]
+```
+
+*Decomposição em MPO. Observe que χ aparece nas ligações entre núcleos.*
+
+```mermaid
+flowchart LR
+    accTitle: Fluxo do experimento de compressão
+    accDescr: O modelo passa por compressão, re-treino opcional e avaliação antes da publicação.
+    M["Modelo de origem"] --> C["Compressão"]
+    C --> H["Re-treino opcional"]
+    H --> E["Avaliação"]
+    E --> P["Publicação"]
+```
+
+*Fluxo previsto. A avaliação mede o efeito da compressão e do re-treino antes da publicação.*
+
+O [guia de conceitos](docs/conceitos.md) explica os núcleos e o re-treino.
 
 ## Resultados
 

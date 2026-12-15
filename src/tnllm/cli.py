@@ -1,6 +1,7 @@
 """Command-line entry point."""
 
 import argparse
+import sys
 
 from tnllm.resources import free_ram_bytes, free_vram_bytes
 
@@ -15,6 +16,8 @@ class PortugueseParser(argparse.ArgumentParser):
 
 
 def main(argv: list[str] | None = None) -> int:
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
     parser = PortugueseParser(
         prog="tnllm",
         description="Consulte a memória disponível para compressão.",

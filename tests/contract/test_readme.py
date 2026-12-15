@@ -26,3 +26,13 @@ def test_readme_sections_follow_us5_order():
         "<!-- results:end -->",
     ]
     assert "<!-- results:start -->" in results and "<!-- results:end -->" in results
+
+
+def test_how_it_works_contains_two_mermaid_diagrams():
+    readme = README.read_text(encoding="utf-8")
+    section = readme.partition("\n## Como funciona\n")[2].partition("\n## ")[0]
+    diagrams = re.findall(r"^```mermaid\n(.*?)^```$", section, re.MULTILINE | re.DOTALL)
+
+    assert len(diagrams) >= 2, "Expected at least two Mermaid diagrams in Como funciona"
+    for diagram in diagrams:
+        assert re.search(r"^ *accDescr: +\S", diagram, re.MULTILINE)
