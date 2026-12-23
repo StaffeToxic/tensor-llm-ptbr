@@ -1,0 +1,198 @@
+{
+  "duration_s": 259.563,
+  "environment": {
+    "bitsandbytes": "0.49.2",
+    "cuda": "12.8",
+    "driver": "591.86",
+    "git_commit": "ea1e9cf2f1462cc4dda263a1d1d56dad03fb240e",
+    "git_dirty": false,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "os": "Windows-11",
+    "python": "3.12.13",
+    "tnllm": "0.1.0",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.6"
+  },
+  "experiment": "tucano160m",
+  "heal": null,
+  "memory": {
+    "compress_peak_vram_mb": 386.6,
+    "peak_ram_mb": 1806.86,
+    "peak_vram_mb": 590.9
+  },
+  "missing": {},
+  "model": {
+    "dtype": "bfloat16",
+    "id": "TucanoBR/Tucano-160m",
+    "license": "apache-2.0",
+    "revision": "6331cbef9933c05d8d0c8ae5ee23ed2570f06571"
+  },
+  "quality": {
+    "harness": {
+      "faquad_nli": {
+        "accuracy": 0.6092307692307692,
+        "f1_macro": 0.39410421702927745,
+        "invalid": 134,
+        "n": 650
+      }
+    },
+    "perplexity": {
+      "nll_per_byte": 1.103429306076775,
+      "tokens": 49999,
+      "value": 212.47009691372187
+    }
+  },
+  "schema_version": 1,
+  "seed": 1234,
+  "size": {
+    "compression_ratio_vs_dense": 1.196112,
+    "params_compressed_layers_after": 1681920,
+    "params_compressed_layers_before": 28311552,
+    "params_total": 135787776,
+    "per_layer": [
+      {
+        "after": 119040,
+        "before": 2359296,
+        "bond_dim": 31,
+        "name": "model.layers.8.mlp.gate_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 142080,
+        "before": 2359296,
+        "bond_dim": 37,
+        "name": "model.layers.8.mlp.up_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 142080,
+        "before": 2359296,
+        "bond_dim": 37,
+        "name": "model.layers.8.mlp.down_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 142080,
+        "before": 2359296,
+        "bond_dim": 37,
+        "name": "model.layers.9.mlp.gate_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 142080,
+        "before": 2359296,
+        "bond_dim": 37,
+        "name": "model.layers.9.mlp.up_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 142080,
+        "before": 2359296,
+        "bond_dim": 37,
+        "name": "model.layers.9.mlp.down_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 142080,
+        "before": 2359296,
+        "bond_dim": 37,
+        "name": "model.layers.10.mlp.gate_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 142080,
+        "before": 2359296,
+        "bond_dim": 37,
+        "name": "model.layers.10.mlp.up_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 142080,
+        "before": 2359296,
+        "bond_dim": 37,
+        "name": "model.layers.10.mlp.down_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 142080,
+        "before": 2359296,
+        "bond_dim": 37,
+        "name": "model.layers.11.mlp.gate_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 142080,
+        "before": 2359296,
+        "bond_dim": 37,
+        "name": "model.layers.11.mlp.up_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 142080,
+        "before": 2359296,
+        "bond_dim": 37,
+        "name": "model.layers.11.mlp.down_proj",
+        "padding": [
+          0,
+          0
+        ]
+      }
+    ],
+    "weight_bytes": 271575552
+  },
+  "speed": {
+    "decode_tok_s": {
+      "median": 113.06521694296043,
+      "std": 4.382169832256192
+    },
+    "prefill_tok_s": {
+      "median": 51967.565111812146,
+      "std": 1503.4887702695087
+    },
+    "ttft_ms": {
+      "median": 9.852335929870605,
+      "std": 0.2977468123380644
+    }
+  },
+  "started_at": "2026-12-23T15:56:48Z",
+  "variant": {
+    "kind": "svd_flat",
+    "label": "svd-flat-chi32",
+    "params": {
+      "match_bytes_of": "mpo-chi32"
+    }
+  }
+}
