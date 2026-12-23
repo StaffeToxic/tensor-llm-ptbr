@@ -1,0 +1,206 @@
+{
+  "duration_s": 399.025,
+  "environment": {
+    "bitsandbytes": "0.49.2",
+    "cuda": "12.8",
+    "driver": "591.86",
+    "git_commit": "9388724391f8ea3aa9dae16fd1645332abc6540d",
+    "git_dirty": false,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "os": "Windows-11",
+    "python": "3.12.13",
+    "tnllm": "0.1.0",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.6"
+  },
+  "experiment": "tucano160m",
+  "heal": null,
+  "memory": {
+    "compress_peak_vram_mb": 398.71,
+    "peak_ram_mb": 1610.25,
+    "peak_vram_mb": 655.05
+  },
+  "missing": {},
+  "model": {
+    "dtype": "bfloat16",
+    "id": "TucanoBR/Tucano-160m",
+    "license": "apache-2.0",
+    "revision": "6331cbef9933c05d8d0c8ae5ee23ed2570f06571"
+  },
+  "quality": {
+    "harness": {
+      "faquad_nli": {
+        "accuracy": 0.64,
+        "f1_macro": 0.43084061505114135,
+        "invalid": 93,
+        "n": 650
+      }
+    },
+    "perplexity": {
+      "nll_per_byte": 1.132018998226728,
+      "tokens": 49999,
+      "value": 244.1168528868387
+    }
+  },
+  "schema_version": 1,
+  "seed": 1234,
+  "size": {
+    "compression_ratio_vs_dense": 1.207076,
+    "params_compressed_layers_after": 448512,
+    "params_compressed_layers_before": 28311552,
+    "params_total": 134554368,
+    "per_layer": [
+      {
+        "after": 37376,
+        "before": 2359296,
+        "bond_dim": 16,
+        "name": "model.layers.8.mlp.gate_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 37376,
+        "before": 2359296,
+        "bond_dim": 16,
+        "name": "model.layers.8.mlp.up_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 37376,
+        "before": 2359296,
+        "bond_dim": 16,
+        "name": "model.layers.8.mlp.down_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 37376,
+        "before": 2359296,
+        "bond_dim": 16,
+        "name": "model.layers.9.mlp.gate_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 37376,
+        "before": 2359296,
+        "bond_dim": 16,
+        "name": "model.layers.9.mlp.up_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 37376,
+        "before": 2359296,
+        "bond_dim": 16,
+        "name": "model.layers.9.mlp.down_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 37376,
+        "before": 2359296,
+        "bond_dim": 16,
+        "name": "model.layers.10.mlp.gate_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 37376,
+        "before": 2359296,
+        "bond_dim": 16,
+        "name": "model.layers.10.mlp.up_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 37376,
+        "before": 2359296,
+        "bond_dim": 16,
+        "name": "model.layers.10.mlp.down_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 37376,
+        "before": 2359296,
+        "bond_dim": 16,
+        "name": "model.layers.11.mlp.gate_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 37376,
+        "before": 2359296,
+        "bond_dim": 16,
+        "name": "model.layers.11.mlp.up_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 37376,
+        "before": 2359296,
+        "bond_dim": 16,
+        "name": "model.layers.11.mlp.down_proj",
+        "padding": [
+          0,
+          0
+        ]
+      }
+    ],
+    "weight_bytes": 269108736
+  },
+  "speed": {
+    "decode_tok_s": {
+      "median": 73.68920966981369,
+      "std": 11.18577705068489
+    },
+    "prefill_tok_s": {
+      "median": 13860.872013810096,
+      "std": 3204.2617849625194
+    },
+    "ttft_ms": {
+      "median": 36.99711990356445,
+      "std": 8.672789261282297
+    }
+  },
+  "started_at": "2026-12-15T18:37:32Z",
+  "variant": {
+    "kind": "mpo",
+    "label": "mpo-chi16",
+    "params": {
+      "bond_dim": 16,
+      "factors": 3,
+      "quantize_remaining": "none",
+      "targets": [
+        "model.layers.8.mlp.*_proj",
+        "model.layers.9.mlp.*_proj",
+        "model.layers.10.mlp.*_proj",
+        "model.layers.11.mlp.*_proj"
+      ]
+    }
+  }
+}

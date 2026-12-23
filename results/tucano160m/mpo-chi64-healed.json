@@ -1,0 +1,216 @@
+{
+  "duration_s": 669.077,
+  "environment": {
+    "bitsandbytes": "0.49.2",
+    "cuda": "12.8",
+    "driver": "591.86",
+    "git_commit": "96583c6813249b790aad149a669ee62628455cdf",
+    "git_dirty": false,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "os": "Windows-11",
+    "python": "3.12.13",
+    "tnllm": "0.1.0",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.6"
+  },
+  "experiment": "tucano160m",
+  "heal": {
+    "dataset_revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+    "minutes": 2.3129,
+    "peak_vram_mb": 767.37,
+    "perplexity_after": 57.64887070582123,
+    "perplexity_before": 227.0115816448566,
+    "seq_len": 256,
+    "tokens": 200192
+  },
+  "memory": {
+    "compress_peak_vram_mb": null,
+    "peak_ram_mb": 2056.57,
+    "peak_vram_mb": 1204.24
+  },
+  "missing": {
+    "memory.compress_peak_vram_mb": "not measured separately by tnllm heal"
+  },
+  "model": {
+    "dtype": "bfloat16",
+    "id": "TucanoBR/Tucano-160m",
+    "license": "apache-2.0",
+    "revision": "6331cbef9933c05d8d0c8ae5ee23ed2570f06571"
+  },
+  "quality": {
+    "harness": {
+      "faquad_nli": {
+        "accuracy": 0.26,
+        "f1_macro": 0.24650122550496345,
+        "invalid": 0,
+        "n": 650
+      }
+    },
+    "perplexity": {
+      "nll_per_byte": 0.8348710211171083,
+      "tokens": 49999,
+      "value": 57.659136589319814
+    }
+  },
+  "schema_version": 1,
+  "seed": 1234,
+  "size": {
+    "compression_ratio_vs_dense": 1.1550216551882335,
+    "params_compressed_layers_after": 6512640,
+    "params_compressed_layers_before": 28311552,
+    "params_total": 140618496,
+    "per_layer": [
+      {
+        "after": 542720,
+        "before": 2359296,
+        "bond_dim": 64,
+        "name": "model.layers.8.mlp.gate_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 542720,
+        "before": 2359296,
+        "bond_dim": 64,
+        "name": "model.layers.8.mlp.up_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 542720,
+        "before": 2359296,
+        "bond_dim": 64,
+        "name": "model.layers.8.mlp.down_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 542720,
+        "before": 2359296,
+        "bond_dim": 64,
+        "name": "model.layers.9.mlp.gate_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 542720,
+        "before": 2359296,
+        "bond_dim": 64,
+        "name": "model.layers.9.mlp.up_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 542720,
+        "before": 2359296,
+        "bond_dim": 64,
+        "name": "model.layers.9.mlp.down_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 542720,
+        "before": 2359296,
+        "bond_dim": 64,
+        "name": "model.layers.10.mlp.gate_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 542720,
+        "before": 2359296,
+        "bond_dim": 64,
+        "name": "model.layers.10.mlp.up_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 542720,
+        "before": 2359296,
+        "bond_dim": 64,
+        "name": "model.layers.10.mlp.down_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 542720,
+        "before": 2359296,
+        "bond_dim": 64,
+        "name": "model.layers.11.mlp.gate_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 542720,
+        "before": 2359296,
+        "bond_dim": 64,
+        "name": "model.layers.11.mlp.up_proj",
+        "padding": [
+          0,
+          0
+        ]
+      },
+      {
+        "after": 542720,
+        "before": 2359296,
+        "bond_dim": 64,
+        "name": "model.layers.11.mlp.down_proj",
+        "padding": [
+          0,
+          0
+        ]
+      }
+    ],
+    "weight_bytes": 281236992
+  },
+  "speed": {
+    "decode_tok_s": {
+      "median": 89.75238195354589,
+      "std": 3.587424983867174
+    },
+    "prefill_tok_s": {
+      "median": 5330.003786210421,
+      "std": 231.55927935018406
+    },
+    "ttft_ms": {
+      "median": 96.06143951416016,
+      "std": 3.884447451471634
+    }
+  },
+  "started_at": "2026-12-23T16:14:10Z",
+  "variant": {
+    "kind": "mpo",
+    "label": "mpo-chi64-healed",
+    "params": {
+      "bond_dim": 64,
+      "factors": 3,
+      "quantize_remaining": "none",
+      "targets": [
+        "model.layers.8.mlp.*_proj",
+        "model.layers.9.mlp.*_proj",
+        "model.layers.10.mlp.*_proj",
+        "model.layers.11.mlp.*_proj"
+      ]
+    }
+  }
+}
