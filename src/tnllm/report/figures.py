@@ -127,6 +127,29 @@ def _extract_harness_metric(result: Mapping[str, Any]) -> tuple[str, float] | No
     return None
 
 
+def _label_points(ax: Any, points: list[tuple[Mapping[str, Any], float, float]]) -> None:
+    """Label points on their right, moving labels up when neighbours would overlap."""
+    ax.autoscale_view()
+    to_points = 72.0 / ax.figure.dpi
+    placed: list[tuple[float, float]] = []
+    for res, x_mib, y_val in sorted(points, key=lambda point: (point[2], point[1])):
+        x_pt, y_pt = (float(v) * to_points for v in ax.transData.transform((x_mib, y_val)))
+        label_y = y_pt - 3.0
+        for other_x, other_y in placed:  # already sorted from bottom to top
+            if abs(other_x - x_pt) < 90.0 and label_y < other_y + 10.0:
+                label_y = other_y + 10.0
+        placed.append((x_pt, label_y))
+        ax.annotate(
+            str(res["variant"]["label"]),
+            (x_mib, y_val),
+            textcoords="offset points",
+            xytext=(8, label_y - y_pt),
+            fontsize=8,
+            color="#0f172a",
+            zorder=5,
+        )
+
+
 def render_size_quality_svg(
     experiment: str,
     results: Sequence[Mapping[str, Any]],
@@ -196,7 +219,7 @@ def render_size_quality_svg(
             ax.set_axisbelow(True)
 
             seen_legends: set[str] = set()
-            for idx, (res, x_mib, y_val) in enumerate(points):
+            for res, x_mib, y_val in points:
                 color, marker, legend_label = _style_for_result(res)
                 label_arg = legend_label if legend_label not in seen_legends else "_nolegend_"
                 seen_legends.add(legend_label)
@@ -212,22 +235,12 @@ def render_size_quality_svg(
                     zorder=4,
                     label=label_arg,
                 )
-                # Alternate small vertical offsets to reduce label overlap
-                dy = 7 if idx % 2 == 0 else -12
-                ax.annotate(
-                    str(res["variant"]["label"]),
-                    (x_mib, y_val),
-                    textcoords="offset points",
-                    xytext=(5, dy),
-                    fontsize=8,
-                    color="#0f172a",
-                    zorder=5,
-                )
 
             ax.set_xlabel("Memória de pesos (MiB)", fontsize=9.5, color="#0f172a")
             ax.set_ylabel(ylabel, fontsize=9.5, color="#0f172a")
             ax.set_title(panel_title, fontsize=10.5, fontweight="bold", color="#0f172a")
             ax.margins(x=0.18, y=0.18)
+            _label_points(ax, points)
             ax.legend(
                 loc="best",
                 fontsize=8,
