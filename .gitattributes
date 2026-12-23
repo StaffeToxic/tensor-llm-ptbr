@@ -1,2 +1,5 @@
 * text=auto eol=lf
 *.png binary
+
+# Spec Kit tooling, not project code
+.specify/** linguist-vendored

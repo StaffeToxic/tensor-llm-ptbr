@@ -3,7 +3,7 @@
 Você é pesquisador. NÃO escreva código, NÃO faça commit nem push. UTF-8 via Python. Português do Brasil.
 Toda afirmação de "existe / não existe" com link (GitHub, arXiv, PyPI, Hugging Face). O que não confirmar:
 `UNVERIFIED`. Faça este brief só depois de terminar o R3. Grave em:
-`C:\Users\User\Documents\GitHub\tensor-llm-ptbr\specs\001-tensor-compression\research\R4-quantico.md`
+`~\Documents\GitHub\tensor-llm-ptbr\specs\001-tensor-compression\research\R4-quantico.md`
 
 ## Objetivo
 

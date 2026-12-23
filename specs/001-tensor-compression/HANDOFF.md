@@ -2,7 +2,7 @@
 
 ## Repositório
 
-`C:\Users\User\Documents\GitHub\tensor-llm-ptbr` (git local, sem remoto ainda). Branch base:
+`~\Documents\GitHub\tensor-llm-ptbr` (git local, sem remoto ainda). Branch base:
 `001-tensor-compression`. Cada tarefa em branch própria `t/<ID>` criada a partir da base atualizada.
 
 ## Leia antes de codar (nesta ordem)
