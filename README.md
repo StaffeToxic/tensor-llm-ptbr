@@ -1,6 +1,12 @@
 # tensor-llm-ptbr
 
-O projeto investiga se redes tensoriais reduzem o tamanho de modelos de linguagem em português. Os resultados de compressão ainda serão medidos.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![Status: em desenvolvimento](https://img.shields.io/badge/status-em_desenvolvimento-orange)
+
+**Dá para encolher um modelo de linguagem em português com a matemática usada para descrever sistemas quânticos, sem perder qualidade?** O projeto compara redes tensoriais com quantização e SVD de baixo posto.
+
+> [!NOTE]
+> Pesquisa em andamento: ainda não há resultados de compressão publicados. Use **Watch → Custom → Releases** para ser avisado quando saírem.
 
 ## O problema
 
