@@ -4,7 +4,7 @@ Você é pesquisador. NÃO escreva código de produção, NÃO faça commit nem 
 UTF-8 via Python (`open(path, 'w', encoding='utf-8')`; nunca `Set-Content`/`Out-File`). Português do
 Brasil. Toda afirmação com link de fonte primária (GitHub, arXiv, Hugging Face, doc oficial). O que não
 confirmar: `UNVERIFIED` — nunca chute. Pasta de saída (absoluta):
-`C:\Users\User\Documents\GitHub\tensor-llm-ptbr\specs\001-tensor-compression\research\`
+`~\Documents\GitHub\tensor-llm-ptbr\specs\001-tensor-compression\research\`
 
 ## Contexto
 
