@@ -19,7 +19,9 @@ CLI = "from tnllm.cli import main; raise SystemExit(main())"
 
 
 def run_cli(*args):
-    subprocess.run([sys.executable, "-c", CLI, *map(str, args)], check=True)
+    # FaQuAD-NLI's loader opens files with the locale encoding, which breaks on Windows.
+    env = {**os.environ, "PYTHONUTF8": "1"}
+    subprocess.run([sys.executable, "-c", CLI, *map(str, args)], check=True, env=env)
 
 
 def read_json(path):
