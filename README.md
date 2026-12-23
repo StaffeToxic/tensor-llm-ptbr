@@ -1,5 +1,9 @@
 # tensor-llm-ptbr
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+**Dá para encolher um modelo de linguagem em português com a matemática usada para descrever sistemas quânticos, sem perder qualidade?**
+
 O projeto investiga se redes tensoriais reduzem o tamanho de modelos de linguagem em português. No primeiro experimento completo, com o Tucano-160m, a resposta é negativa: a quantização reduziu mais o modelo e preservou muito melhor a perplexidade.
 
 ## O problema
