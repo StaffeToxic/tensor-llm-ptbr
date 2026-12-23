@@ -1,0 +1,75 @@
+{
+  "duration_s": 299.871,
+  "environment": {
+    "bitsandbytes": "0.49.2",
+    "cuda": "12.8",
+    "driver": "591.86",
+    "git_commit": "758867890ecb0da2469b731147ca474728355607",
+    "git_dirty": false,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "os": "Windows-11",
+    "python": "3.12.13",
+    "tnllm": "0.1.0",
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.6"
+  },
+  "experiment": "tucano160m",
+  "heal": null,
+  "memory": {
+    "compress_peak_vram_mb": 319.41,
+    "peak_ram_mb": 1750.79,
+    "peak_vram_mb": 640.82
+  },
+  "missing": {},
+  "model": {
+    "dtype": "bfloat16",
+    "id": "TucanoBR/Tucano-160m",
+    "license": "apache-2.0",
+    "revision": "6331cbef9933c05d8d0c8ae5ee23ed2570f06571"
+  },
+  "quality": {
+    "harness": {
+      "faquad_nli": {
+        "accuracy": 0.7846153846153846,
+        "f1_macro": 0.4396551724137931,
+        "invalid": 0,
+        "n": 650
+      }
+    },
+    "perplexity": {
+      "nll_per_byte": 0.6051077437159277,
+      "tokens": 49999,
+      "value": 18.891347644594447
+    }
+  },
+  "schema_version": 1,
+  "seed": 1234,
+  "size": {
+    "compression_ratio_vs_dense": 1.0,
+    "params_compressed_layers_after": 0,
+    "params_compressed_layers_before": 0,
+    "params_total": 162417408,
+    "per_layer": [],
+    "weight_bytes": 324834816
+  },
+  "speed": {
+    "decode_tok_s": {
+      "median": 99.76329835316537,
+      "std": 1.5505393052163126
+    },
+    "prefill_tok_s": {
+      "median": 43104.11226016501,
+      "std": 1561.4837730996333
+    },
+    "ttft_ms": {
+      "median": 11.880448341369629,
+      "std": 0.446401437403175
+    }
+  },
+  "started_at": "2026-12-15T10:39:33Z",
+  "variant": {
+    "kind": "dense",
+    "label": "dense",
+    "params": {}
+  }
+}

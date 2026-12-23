@@ -1,0 +1,111 @@
+schema_version: 1
+name: tucano630m
+seed: 1234
+model:
+  id: TucanoBR/Tucano-630m
+  revision: 37baa750655d7ee54a542a41a0dc7ffb372135e7
+  license: apache-2.0
+  dtype: bfloat16
+variants:
+  - kind: dense
+    label: dense
+  - kind: mpo
+    label: mpo-chi16
+    targets:
+      - "model.layers.10.mlp.*_proj"
+      - "model.layers.11.mlp.*_proj"
+      - "model.layers.12.mlp.*_proj"
+      - "model.layers.13.mlp.*_proj"
+    bond_dim: 16
+    factors: 3
+    heal: null
+    quantize_remaining: none
+  - kind: mpo
+    label: mpo-chi32
+    targets:
+      - "model.layers.10.mlp.*_proj"
+      - "model.layers.11.mlp.*_proj"
+      - "model.layers.12.mlp.*_proj"
+      - "model.layers.13.mlp.*_proj"
+    bond_dim: 32
+    factors: 3
+    heal: null
+    quantize_remaining: none
+  - kind: mpo
+    label: mpo-chi64
+    targets:
+      - "model.layers.10.mlp.*_proj"
+      - "model.layers.11.mlp.*_proj"
+      - "model.layers.12.mlp.*_proj"
+      - "model.layers.13.mlp.*_proj"
+    bond_dim: 64
+    factors: 3
+    heal: null
+    quantize_remaining: none
+  - kind: mpo
+    label: mpo-chi16-healed
+    targets:
+      - "model.layers.10.mlp.*_proj"
+      - "model.layers.11.mlp.*_proj"
+      - "model.layers.12.mlp.*_proj"
+      - "model.layers.13.mlp.*_proj"
+    bond_dim: 16
+    factors: 3
+    heal: short
+    quantize_remaining: none
+  - kind: mpo
+    label: mpo-chi32-healed
+    targets:
+      - "model.layers.10.mlp.*_proj"
+      - "model.layers.11.mlp.*_proj"
+      - "model.layers.12.mlp.*_proj"
+      - "model.layers.13.mlp.*_proj"
+    bond_dim: 32
+    factors: 3
+    heal: short
+    quantize_remaining: none
+  - kind: mpo
+    label: mpo-chi64-healed
+    targets:
+      - "model.layers.10.mlp.*_proj"
+      - "model.layers.11.mlp.*_proj"
+      - "model.layers.12.mlp.*_proj"
+      - "model.layers.13.mlp.*_proj"
+    bond_dim: 64
+    factors: 3
+    heal: short
+    quantize_remaining: none
+  - kind: int8
+    label: int8
+  - kind: nf4
+    label: nf4
+  - kind: svd_flat
+    label: svd-flat-chi32
+    match_bytes_of: mpo-chi32
+evaluation:
+  perplexity:
+    dataset: wikimedia/wikipedia
+    config: 20231101.pt
+    revision: b04c8d1ceb2f5cd4588862100d08de323dccfbaa
+    split_rule: "hash(title) % 10 == 0"
+    max_tokens: 50000
+    context: 1024
+    stride: 512
+  harness:
+    repo_commit: ab24923bb1fd9d840c59ce482c144f176f078a7a
+    tasks: [faquad_nli]
+    limit: null
+  speed:
+    context: 512
+    new_tokens: 128
+    warmup: 3
+    repeats: 10
+heal:
+  - id: short
+    tokens: 200000
+    seq_len: 256
+    lr: 5.0e-4
+    max_minutes: 10
+resources:
+  min_free_ram_mb: 3100
+  min_free_vram_mb: 3000
